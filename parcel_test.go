@@ -37,10 +37,8 @@ func TestAddGetDelete(t *testing.T) {
 
 	got, err := store.Get(id)
 	require.NoError(t, err)
-	require.Equal(t, parcel.Client, got.Client)
-	require.Equal(t, parcel.Status, got.Status)
-	require.Equal(t, parcel.Address, got.Address)
-	require.Equal(t, parcel.CreatedAt, got.CreatedAt)
+	parcel.Number = id
+	require.Equal(t, parcel, got)
 
 	err = store.Delete(id)
 	require.NoError(t, err)
@@ -120,9 +118,7 @@ func TestGetByClient(t *testing.T) {
 
 	for _, p := range got {
 		want := added[p.Number]
-		require.Equal(t, want.Client, p.Client)
-		require.Equal(t, want.Status, p.Status)
-		require.Equal(t, want.Address, p.Address)
-		require.Equal(t, want.CreatedAt, p.CreatedAt)
+		// Сравниваем целиком, чтобы не дублировать проверки по полям.
+		require.Equal(t, want, p)
 	}
 }
